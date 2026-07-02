@@ -1,10 +1,7 @@
 import { HttpClient, HttpErrorResponse } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { Observable, catchError, map, throwError } from 'rxjs';
-
-const API_URL = 'https://nhan.nflow.dev.nuclent.com/v1/f/conversation';
-
-const POST_MSG_URL = 'https://nhan.nflow.dev.nuclent.com/v1/f/addMessage';
+import { environment } from '../../environments/environment';
 
 @Injectable({
   providedIn: 'root',
@@ -26,10 +23,10 @@ export class LoadPhotosService {
     );
   }
   getAll(): Observable<any> {
-    return this.restPost(API_URL, null);
+    return this.restPost(environment.apiUrl, null);
   }
   postMessage(message: string): Observable<any> {
-    return this.http.post(POST_MSG_URL, { message }).pipe(
+    return this.http.post(environment.postMessageUrl, { message }).pipe(
       catchError((err) => {
         return this.handleError(err);
       })

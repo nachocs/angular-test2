@@ -12,9 +12,9 @@
   <div class="submit">
     <form [formGroup]="submitForm" (ngSubmit)="onSubmit()">
       <mat-form-field  class="example-full-width">
-        <input matInput formControlName="message" placeholder="Type your message..." />
+        <input matInput formControlName="message" placeholder="Type your message..." maxlength="2000" />
       </mat-form-field>
-      <button mat-flat-button>Send</button>
+      <button mat-flat-button [disabled]="submitForm.invalid">Send</button>
     </form>
   </div>
   </div>
