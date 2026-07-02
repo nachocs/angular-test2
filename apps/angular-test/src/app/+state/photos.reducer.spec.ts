@@ -11,9 +11,10 @@ import {
 describe('Photos Reducer', () => {
   const createPhotosEntity = (id: string, name = ''): PhotosEntity => ({
     id,
-    title: name || `name-${id}`,
-    url: '',
-    thumbnailUrl: '',
+    guid: id,
+    name: name || `name-${id}`,
+    createdAt: new Date().toISOString(),
+    from: 'test',
   });
 
   describe('valid Photos actions', () => {

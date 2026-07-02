@@ -36,6 +36,7 @@ const reducer = createReducer(
   ),
   on(PhotosActions.loadPhotosFailure, (state, { error }) => ({
     ...state,
+    loaded: true,
     error,
   }))
 );

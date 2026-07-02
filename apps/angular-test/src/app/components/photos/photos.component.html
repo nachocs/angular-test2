@@ -1,5 +1,8 @@
 <div class="container">
   <div class="view">
+  <div *ngIf="loadError" class="error-banner">
+    Failed to load messages: {{ loadError }}
+  </div>
   <cdk-virtual-scroll-viewport
     appendOnly
     itemSize="50"
@@ -10,6 +13,9 @@
     </div>
   </cdk-virtual-scroll-viewport>
   <div class="submit">
+    <div *ngIf="submitError" class="error-banner">
+      {{ submitError }}
+    </div>
     <form [formGroup]="submitForm" (ngSubmit)="onSubmit()">
       <mat-form-field  class="example-full-width">
         <input matInput formControlName="message" placeholder="Type your message..." />

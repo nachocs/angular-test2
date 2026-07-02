@@ -2,7 +2,8 @@
  * Interface for the 'Photos' data
  */
 export interface PhotosEntity {
-  guid: string | number; // Primary ID
+  id: string | number;
+  guid: string | number;
   name: string;
   createdAt: string;
   from: string;

@@ -9,11 +9,14 @@ import * as PhotosSelectors from './photos.selectors';
 describe('Photos Selectors', () => {
   const ERROR_MSG = 'No Error Available';
   const getPhotosId = (it: PhotosEntity) => it.id;
-  const createPhotosEntity = (id: string, name = '') =>
+  const createPhotosEntity = (id: string, name = ''): PhotosEntity =>
     ({
       id,
-      title: name || `name-${id}`,
-    } as PhotosEntity);
+      guid: id,
+      name: name || `name-${id}`,
+      createdAt: new Date().toISOString(),
+      from: 'test',
+    });
 
   let state: PhotosPartialState;
 
