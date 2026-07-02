@@ -9,12 +9,14 @@ import {
 } from './photos.reducer';
 
 describe('Photos Reducer', () => {
-  const createPhotosEntity = (id: string, name = ''): PhotosEntity => ({
-    id,
-    title: name || `name-${id}`,
-    url: '',
-    thumbnailUrl: '',
-  });
+  const createPhotosEntity = (guid: string, name = ''): PhotosEntity =>
+    ({
+      guid,
+      name: name || `name-${guid}`,
+      createdAt: '2024-01-01T00:00:00.000Z',
+      from: 'test-user',
+      id: guid,
+    } as any);
 
   describe('valid Photos actions', () => {
     it('loadPhotosSuccess should return the list of known Photos', () => {
@@ -28,6 +30,29 @@ describe('Photos Reducer', () => {
 
       expect(result.loaded).toBe(true);
       expect(result.ids.length).toBe(2);
+    });
+
+    it('initPhotos should reset loaded and error state', () => {
+      const loadedState: PhotosState = {
+        ...initialPhotosState,
+        loaded: true,
+        error: 'some error',
+      };
+      const action = PhotosActions.initPhotos();
+
+      const result: PhotosState = photosReducer(loadedState, action);
+
+      expect(result.loaded).toBe(false);
+      expect(result.error).toBeNull();
+    });
+
+    it('loadPhotosFailure should set error state', () => {
+      const error = 'Failed to load photos';
+      const action = PhotosActions.loadPhotosFailure({ error });
+
+      const result: PhotosState = photosReducer(initialPhotosState, action);
+
+      expect(result.error).toBe(error);
     });
   });
 
