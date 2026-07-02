@@ -1,4 +1,3 @@
-import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { Actions, createEffect, ofType } from '@ngrx/effects';
 import { catchError, of, switchMap } from 'rxjs';
@@ -9,8 +8,7 @@ import * as PhotosActions from './photos.actions';
 export class PhotosEffects {
   constructor(
     private actions$: Actions,
-    private service: LoadPhotosService,
-    private http: HttpClient
+    private service: LoadPhotosService
   ) {}
 
   init$ = createEffect(() =>
@@ -20,9 +18,12 @@ export class PhotosEffects {
       switchMap((res: any) =>
         of(PhotosActions.loadPhotosSuccess({ photos: res }))
       ),
-      catchError((error) => {
-        console.error('Error', error);
-        return of(PhotosActions.loadPhotosFailure({ error }));
+      catchError(() => {
+        return of(
+          PhotosActions.loadPhotosFailure({
+            error: 'Failed to load photos',
+          })
+        );
       })
     )
   );

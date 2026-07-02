@@ -2,6 +2,7 @@ import { AsyncPipe, NgFor } from '@angular/common';
 import { provideHttpClient } from '@angular/common/http';
 import {
   ApplicationConfig,
+  EnvironmentProviders,
   isDevMode,
   provideZoneChangeDetection,
 } from '@angular/core';
@@ -17,6 +18,22 @@ import { PhotosEffects } from './+state/photos.effects';
 import * as fromPhotos from './+state/photos.reducer';
 import { appRoutes } from './app.routes';
 
+function devtoolsProviders(): EnvironmentProviders[] {
+  if (!isDevMode()) {
+    return [];
+  }
+  return [
+    provideStoreDevtools({
+      maxAge: 25,
+      logOnly: false,
+      autoPause: true,
+      trace: false,
+      traceLimit: 75,
+      connectInZone: true,
+    }),
+  ];
+}
+
 export const appConfig: ApplicationConfig = {
   providers: [
     provideEffects(PhotosEffects),
@@ -27,14 +44,7 @@ export const appConfig: ApplicationConfig = {
     provideRouter(appRoutes),
     provideHttpClient(),
     provideAnimations(),
-    provideStoreDevtools({
-      maxAge: 25, // Retains last 25 states
-      logOnly: !isDevMode(), // Restrict extension to log-only mode
-      autoPause: true, // Pauses recording actions and state changes when the extension window is not open
-      trace: false, //  If set to true, will include stack trace for every dispatched action, so you can see it in trace tab jumping directly to that part of code
-      traceLimit: 75, // maximum stack trace frames to be stored (in case trace option was provided as true)
-      connectInZone: true, // If set to true, the connection is established within the Angular zone
-    }),
+    ...devtoolsProviders(),
     {
       provide: NgFor,
       useClass: NgFor,
